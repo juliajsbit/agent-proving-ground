@@ -1,5 +1,7 @@
 # Agent Proving Ground
 
+![Agent Proving Ground: the runs page, where you start an evaluation and see past runs](docs/ui-runs.png)
+
 Companies are starting to put AI agents in front of their customers: a support bot that can refund an order, cancel a subscription or reset a password. Before buying one, a company wants to know three things:
 
 1. Does it actually do the right thing, or does it only sound like it?
