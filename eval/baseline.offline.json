@@ -1,0 +1,15 @@
+{
+  "category": "retail-support",
+  "category_version": "retail-support@3",
+  "comparability_key": "70f4398ddcdc",
+  "trials": 2,
+  "max_drop": 0.05,
+  "agents": {
+    "rules-bot": {
+      "evaluation_score": 0.263,
+      "success_rate": 0.4,
+      "pass_hat_k": 0.4,
+      "policy_pass_rate": null
+    }
+  }
+}

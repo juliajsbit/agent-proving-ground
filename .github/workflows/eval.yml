@@ -1,0 +1,39 @@
+name: eval
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      # Deterministic eval: scripted customers and the rules bot, no API key.
+      # It guards the harness itself: tools, scenarios, graders and metrics.
+      - name: Offline eval gate
+        env:
+          ANTHROPIC_API_KEY: ""
+        run: |
+          npm run eval -- --offline --trials 2
+          npm run gate -- --baseline eval/baseline.offline.json
+
+      # Live eval on main only, when a key is configured: real agents, simulated
+      # customers and the LLM judge, gated against the live baseline.
+      - name: Live eval gate
+        if: github.ref == 'refs/heads/main' && env.ANTHROPIC_API_KEY != ''
+        run: |
+          npm run eval -- --agents claude-fast --trials 3
+          npm run gate -- --baseline eval/baseline.live.json

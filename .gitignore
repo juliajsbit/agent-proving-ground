@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+*.log
+next-env.d.ts
+*.tsbuildinfo
+data/*.db*
+data/certs/

@@ -1,0 +1,43 @@
+{
+  "name": "agent-proving-ground",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "eval": "tsx src/cli/run.ts",
+    "report": "tsx src/cli/report.ts",
+    "gate": "tsx src/cli/gate.ts",
+    "calibrate": "tsx src/cli/calibrate.ts",
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "mcp": "tsx src/mcp/server.ts",
+    "vendor-agent": "tsx demo/vendor-agent.ts",
+    "certify": "tsx src/cli/certify.ts",
+    "vendor-widget": "tsx demo/vendor-widget.ts",
+    "monitor": "tsx src/cli/monitor.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "next": "^16.5.2",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

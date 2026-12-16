@@ -1,0 +1,32 @@
+name: drift-monitor
+
+# Weekly live run of every agent on the current benchmark, compared with the
+# previous week's run. Fails (and notifies) when an agent regressed beyond noise.
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Run history lives in data/proving-ground.db; carry it from week to week.
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: eval-history-${{ github.run_id }}
+          restore-keys: eval-history-
+      - name: Live eval
+        if: env.ANTHROPIC_API_KEY != ''
+        run: npm run eval -- --trials 3
+      - name: Compare with last week
+        run: npm run monitor
